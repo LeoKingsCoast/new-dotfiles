@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# If this stops working, try running `setxkbmap -option`
+
+if xset -q | grep -q 'Caps Lock: *on'; then
+    xdotool key Caps_Lock
+fi

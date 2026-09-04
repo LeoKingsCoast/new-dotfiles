@@ -11,13 +11,9 @@ default_reader="zathura"
 reader="$1"
 [ -z "$reader" ] && reader="$default_reader"
 
-src_dirs="\
-${HOME}/sync-folder/books
-${HOME}/documents/datasheets
-${HOME}/documents/books\
-"
+[[ -z "$PDF_DIRS" ]] && err="[ERROR] PDF_DIRS variable not set." && echo "$err" >&2 && exit 1
 
-sources=$(find $src_dirs -maxdepth 4 -name "*.pdf")
+sources=$(find $PDF_DIRS -maxdepth 4 -name "*.pdf")
 
 selected=$(echo "$sources" | dmenu -i -l 5 -p "Select a file to open: ") || exit 0
 

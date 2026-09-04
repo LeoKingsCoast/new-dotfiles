@@ -22,8 +22,6 @@ return {
           "html",
           "emmet_ls", -- HTML snippets
           "pyright",
-          "autotools_ls",
-          "arduino_language_server"
         },
         handlers = {
           function (server_name) -- default handler (optional)

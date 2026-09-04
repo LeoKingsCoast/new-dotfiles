@@ -92,7 +92,8 @@ function bats ()
 
 function icu ()
 {
-  cd $(sauron)
+  DESTDIR=$(sauron)
+  [[ "$DESTDIR" ]] && cd "$DESTDIR"
 }
 
 function oo ()

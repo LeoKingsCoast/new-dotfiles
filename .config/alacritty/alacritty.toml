@@ -11,6 +11,6 @@ family = "my-chosen-font-family"
 
 [keyboard]
 bindings =  [
-    { key = "Escape", command = { program = "/home/leore/dev/scripts/disable-caps" }},
+    { key = "Escape", command = { program = "/bin/sh", args = ["-c", ". ~/.zshenv && $SCRIPTS_DIR/disable-caps"] }},
     { key = "Escape", chars = "\u001b" },
 ]

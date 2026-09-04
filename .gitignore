@@ -9,6 +9,6 @@ quotes.txt
 .config/nvim/lazy-lock.json
 .fonts/
 .config/tmux/plugins
-
+__pycache__
 *.log
 *.patch

@@ -58,7 +58,6 @@ fi
 # exec xterm -geometry 80x66+0+0 -name login
 
 picom &
-setxkbmap br &
 setxkbmap -option "caps:ctrl_shifted_capslock" &
 xset r rate 250 25 &
 exec i3

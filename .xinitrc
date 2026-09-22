@@ -57,6 +57,8 @@ fi
 # xterm -geometry 80x20+494-0 &
 # exec xterm -geometry 80x66+0+0 -name login
 
+. ${HOME}/.zshenv
+. ${HOME}/.bash_profile
 picom &
 setxkbmap -option "caps:ctrl_shifted_capslock" &
 xset r rate 250 25 &

@@ -9,5 +9,12 @@ return {
     require("plugins.lsp.snippets.lua_snippets")
     require("plugins.lsp.snippets.markdown_snippets")
     require("plugins.lsp.snippets.c_snippets")
+    require("luasnip").add_snippets("tex", require("plugins.lsp.snippets.latex_snippets"))
+    require("luasnip").add_snippets("typst", require("plugins.lsp.snippets.typst_snippets"))
+
+    require("luasnip").config.set_config({
+      enable_autosnippets = true,
+      store_selection_keys = "<Tab>"
+    })
   end
 }

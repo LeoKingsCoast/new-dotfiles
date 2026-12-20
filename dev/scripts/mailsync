@@ -1,15 +1,18 @@
 #!/usr/bin/env bash
 
 # Check every ten seconds if the process identified as $1 is still 
-# running. After 5 checks (~60 seconds), kill it. Return non-zero to 
+# running. After 15 checks (~150 seconds), kill it. Return non-zero to
 # indicate something was killed.
 pidfile=/tmp/offlineimap-pid
 
+# Checks a number of times if a given a process with $pid is alive and
+# running, every 10 seconds. If the total number of times is reached, we
+# consider that the program is halting, and kill it.
 monitor() {
     local pid=$1 i=0
 
     while kill -0 "$pid" &>/dev/null; do
-        if (( i++ > 5 )); then
+        if (( i++ > 15 )); then
             echo "Max checks reached. Sending SIGKILL to ${pid}..." >&2
             kill -9 "$pid"
             return 1

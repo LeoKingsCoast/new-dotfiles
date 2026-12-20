@@ -31,13 +31,16 @@ local fill_with_template = function (title, destructive)
   if destructive then
     cur_line = 0
   end
-
+  local beam = string.rep('=', string.len(title))
   local lines = {
     "---",
     "title: " .. title,
     "---",
     "",
-    "# " .. title,
+    title,
+    beam,
+    "",
+    "*There's more to explore here...*"
   }
 
   vim.api.nvim_buf_set_lines(0, cur_line, -1, false, lines)

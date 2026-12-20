@@ -57,8 +57,11 @@ M.open_note = function (note_path)
   end
 end
 
-M.create_note = function (name)
-  local file_name = create_note_name(name)
+M.create_note = function (opts)
+  local file_name = create_note_name(opts.name)
+  if opts.dir then
+    file_name = opts.dir .. "/" .. file_name
+  end
   local file_path = string.format("%s/%s", notes_dir, file_name)
 
   -- Ensure the directory exists
@@ -69,7 +72,7 @@ M.create_note = function (name)
     local file = io.open(file_path, "w")
     if file then
       M.open_note(file_path)
-      fill_with_template(name, true)
+      fill_with_template(opts.name, true)
       vim.api.nvim_echo({
         { "CREATED NOTE\n", "WarningMsg" },
         { file_path, "WarningMsg" },
@@ -235,8 +238,13 @@ end
 
 M.new_note = function ()
   local input = vim.fn.input("New note title: ")
-  M.create_note(input)
+  M.create_note({ name = input })
 end
 
+
+M.new_entry = function ()
+  local input = vim.fn.input("New entry: ")
+  M.create_note({ name = input, dir = "zt" })
+end
 
 return M

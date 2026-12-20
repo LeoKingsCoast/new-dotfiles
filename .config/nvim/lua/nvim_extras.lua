@@ -14,6 +14,10 @@ vim.keymap.set("n", "<leader>on", function ()
   obsidian.new_note()
 end, { desc = "Create New Note"} )
 
+vim.keymap.set("n", "<leader>oz", function ()
+  obsidian.new_entry()
+end, { desc = "Create New Entry"} )
+
 
 -- Create markdown links from clipboard
 vim.keymap.set("v", "<leader>ol", obsidian.markdown_link, { desc = "Create link on selection" })

@@ -60,6 +60,5 @@ fi
 . ${HOME}/.zshenv
 . ${HOME}/.bash_profile
 picom &
-setxkbmap -option "caps:ctrl_shifted_capslock" &
 xset r rate 250 25 &
 exec i3
